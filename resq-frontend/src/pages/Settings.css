@@ -1,0 +1,143 @@
+.settings-page {
+  width: 100%;
+  color: #f0fdfc;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.settings-label {
+  color: #2dd4bf;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.settings-header h1 {
+  font-size: 30px;
+  margin-bottom: 9px;
+}
+
+.settings-subtitle {
+  color: #789493;
+  font-size: 14px;
+}
+
+.settings-header-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #153536;
+  color: #2dd4bf;
+  border-radius: 12px;
+}
+
+.settings-section {
+  background: #101a1d;
+  border: 1px solid #1c393b;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #2dd4bf;
+  margin-bottom: 20px;
+}
+
+.settings-section-heading h2 {
+  color: #f0fdfc;
+  font-size: 17px;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 5px;
+  border-bottom: 1px solid #1c393b;
+}
+
+.settings-item:last-child {
+  border-bottom: none;
+  padding-bottom: 5px;
+}
+
+.settings-item h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.settings-item p {
+  color: #789493;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.settings-item span {
+  color: #38bdf8;
+  background: #102b35;
+  border: 1px solid #1d4552;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.settings-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 22px;
+  background: #102526;
+  border: 1px solid #1c393b;
+  border-radius: 12px;
+  color: #2dd4bf;
+}
+
+.settings-footer h3 {
+  color: #f0fdfc;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.settings-footer p {
+  color: #789493;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .settings-header {
+    align-items: flex-start;
+  }
+
+  .settings-section {
+    padding: 17px;
+  }
+
+  .settings-item {
+    align-items: flex-start;
+  }
+
+  .settings-item p {
+    max-width: 220px;
+  }
+}

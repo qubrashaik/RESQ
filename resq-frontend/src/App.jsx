@@ -1,122 +1,118 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  NavLink,
+  useLocation,
+} from "react-router-dom";
 
-function App() {
-  const [count, setCount] = useState(0)
+import {
+  ShieldCheck,
+  LayoutDashboard,
+  Server,
+  AlertTriangle,
+  BrainCircuit,
+  RefreshCw,
+  Settings,
+  Activity,
+} from "lucide-react";
+
+import Dashboard from "./pages/Dashboard";
+import Services from "./pages/Services";
+import Incidents from "./pages/Incidents";
+import Diagnosis from "./pages/Diagnosis";
+import Recovery from "./pages/Recovery";
+import SettingsPage from "./pages/Settings";
+
+import "./styles/Global.css";
+
+const navigation = [
+  { name: "Overview", path: "/", icon: LayoutDashboard },
+  { name: "Services", path: "/services", icon: Server },
+  { name: "Incidents", path: "/incidents", icon: AlertTriangle },
+  { name: "AI Diagnosis", path: "/diagnosis", icon: BrainCircuit },
+  { name: "Recovery", path: "/recovery", icon: RefreshCw },
+  { name: "Settings", path: "/settings", icon: Settings },
+];
+
+function AppLayout() {
+  const location = useLocation();
+
+  const currentPage =
+    navigation.find((item) => item.path === location.pathname)?.name ||
+    "Overview";
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app-container">
+      <header className="top-navbar">
+        <div className="brand">
+          <div className="brand-icon">
+            <ShieldCheck size={25} />
+          </div>
+          <div>
+            <h2>RESQ</h2>
+            <span>AI OPERATIONS</span>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+        <nav className="top-navigation">
+          {navigation.map((item) => {
+            const Icon = item.icon;
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === "/"}
+                className={({ isActive }) =>
+                  `top-nav-link ${isActive ? "active" : ""}`
+                }
+              >
+                <Icon size={17} />
+                <span>{item.name}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <div className="navbar-status">
+          <span className="navbar-status-dot"></span>
+          <span>MONITORING</span>
+        </div>
+      </header>
+
+      <main className="main-content">
+        <div className="page-topline">
+          <div>
+            <span>RESQ / </span>
+            <strong>{currentPage}</strong>
+          </div>
+
+          <div className="page-system-indicator">
+            <Activity size={15} />
+            System Control Center
+          </div>
+        </div>
+
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/incidents" element={<Incidents />} />
+          <Route path="/diagnosis" element={<Diagnosis />} />
+          <Route path="/recovery" element={<Recovery />} />
+          <Route path="/settings" element={<SettingsPage />} />
+        </Routes>
+      </main>
+    </div>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
+    </BrowserRouter>
+  );
+}
+
+export default App;
